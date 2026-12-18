@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫画動画の字幕ファイルSRTの作り方｜時刻の書き方と保存・確認手順 | よふかし漫画動画館</title><meta name="description" content="漫画動画用のSRT字幕ファイルを作る方法を、時刻と台詞の記入例、UTF-8での保存、動画の版との照合、読み込めないときの確認まで解説します。"><link rel="canonical" href="https://yofukashi-comics.com/manga-video-srt-subtitle-file-create-check/">
+<meta property="og:type" content="article"><meta property="og:title" content="漫画動画の字幕ファイルSRTの作り方｜時刻の書き方と保存・確認手順 | よふかし漫画動画館"><meta property="og:url" content="https://yofukashi-comics.com/manga-video-srt-subtitle-file-create-check/"><meta property="og:site_name" content="よふかし漫画動画館">
+<style>:root{--fg:#222;--bg:#faf8ff;--link:#5b3cc4;--hd:#2b1f5c;--hdfg:#fff;--nt:#efeafc;--ac:#5b3cc4;--h2bg:#f1edff;--bd:#ddd6f3;--card:#fff}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}header.site{background:var(--hd);color:var(--hdfg);padding:14px 16px}header.site a{color:var(--hdfg);text-decoration:none;font-weight:700;font-size:1.2rem}
+header.site p{margin:2px 0 0;font-size:.8rem;opacity:.8}.notice{background:var(--nt);color:var(--fg);font-size:.8rem;padding:8px 16px;text-align:center}
+main{max-width:820px;margin:0 auto;padding:20px 16px 40px}article img{max-width:100%;height:auto}article iframe{max-width:100%}
+h1{font-size:1.6rem;line-height:1.4;margin:.2em 0 .3em}.date{font-size:.85rem;opacity:.7;margin-bottom:1.2em}
+article h2{border-left:5px solid var(--ac);padding:.3em .6em;background:var(--h2bg);font-size:1.3rem;margin-top:2em}
+article table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}article td,article th{border:1px solid var(--bd);padding:6px}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}.cards li{border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--card)}
+.cards a{display:flex;gap:12px;text-decoration:none;color:inherit;padding:10px}.cards img{width:120px;height:80px;object-fit:cover;flex:none;border-radius:4px}
+.cards .t{font-weight:700;line-height:1.5}.cards .d{font-size:.8rem;opacity:.7}.pager{display:flex;justify-content:space-between;margin-top:24px}
+footer.site{border-top:1px solid var(--bd);padding:20px 16px;text-align:center;font-size:.8rem;opacity:.8}</style></head><body>
+<header class="site"><a href="/">よふかし漫画動画館</a><p>漫画とアニメの情報・読みもの</p></header><div class="notice">現在サイトを復旧中のため、一部の画像やページを表示できない場合があります。</div>
+<main><article><h1>漫画動画の字幕ファイルSRTの作り方｜時刻の書き方と保存・確認手順</h1><div class="date">2026-11-29</div><p>漫画動画に字幕を別ファイルで用意するなら、SubRip形式の<strong>SRTファイル</strong>を作る方法があります。字幕を順番に番号付けし、それぞれの表示開始・終了時刻と文章を記入して、文字コードUTF-8のテキストとして保存します。</p>
+<p>この記事は、完成した動画の音声から、日本語字幕のSRTファイルを初めて作る人向けの手順です。練習用の記入例を使い、ファイルを読み込む前に確認したい点まで整理します。字幕の見やすさや画面内の配置より、<strong>ファイルの作成・受け渡し・不具合の切り分け</strong>に焦点を当てます。</p>
+<h2>SRTファイルに入れるのは番号・時刻・字幕本文</h2>
+<p>SRTは、字幕の文章と表示する時間をまとめるファイル形式です。映像そのものに文字を焼き付ける代わりに、動画とは別のファイルとして保存できます。YouTubeの<a href="https://support.google.com/youtube/answer/2734698?hl=ja">サポートされる字幕ファイルの公式ヘルプ</a>では、初めて作る場合の基本形式としてSubRip（.srt）を紹介しています。</p>
+<p>同ヘルプによると、YouTubeで使うSRTは書式なしのUTF-8形式が必要で、基本版のみをサポートします。色や文字のスタイルを指定するマークアップは認識されません。SRTは台詞と時刻を渡すために使い、色や装飾を指定する書類としては扱わないようにしましょう。</p>
+<p>動画編集ソフトから字幕ファイルを書き出せる場合は、そのファイルを基に確認する方法もあります。一方、短い動画の字幕を一から用意したいときや、受け取ったファイルの中身を点検したいときは、テキスト編集ソフトで構造を見られます。使うソフトの実際の機能は、それぞれの説明を確認してください。</p>
+<figure class="wp-block-image size-large"><img src="/img/a3bed0261e142030.jpg" alt="番号と時刻を並べた字幕ファイルを作成する机のイラスト" /></figure>
+<h2>まず短い練習用ファイルを作る</h2>
+<p>次の台詞と時刻は、説明のために作った架空の練習例です。実際の作品の台詞や再生時間ではありません。書式なしのテキストを扱えるエディタに、次の内容を行ごとに入力してみましょう。</p>
+<pre><code>1
+00:00:01,000 --&gt; 00:00:03,500
+この鍵、どこで見つけたの？
+
+2
+00:00:04,000 --&gt; 00:00:06,000
+駅の前だよ。
+
+3
+00:00:07,000 --&gt; 00:00:09,000
+［ドアが閉まる音］</code></pre>
+<p>一つ目の「1」は字幕の通し番号です。次の行の左側が表示を始める時刻、右側が表示を終える時刻で、矢印でつなぎます。その下が実際に表示される文です。次の番号との間には空行を入れ、字幕を一つずつ区切ります。</p>
+<p>時刻の「00:00:01,000」は、動画の始まりから1秒の位置を表します。左から時間・分・秒をコロンで区切り、秒の後ろはカンマと3桁のミリ秒です。例の最初の字幕は1秒から3秒500ミリ秒まで表示する指定で、実際の音声に合わせた値ではありません。</p>
+<p>番号を重ねたり、終了時刻を開始時刻より前にしたりすると、意図した字幕になりません。まず短い例を作り、番号、矢印、時刻、空行がそろっているかを目で追います。その後に自分の動画の台詞と時刻へ置き換えると、どこを変更したか分かりやすくなります。</p>
+<h3>音声の開始と終了を控えてから入力する</h3>
+<p>実際の字幕を作るときは、完成に近い動画を再生し、台詞ごとに開始と終了のおおよその位置を控えます。編集ソフトにタイムラインがある場合は、再生位置を見ながらメモします。メモした時刻は素材の実測値であり、練習例の秒数を自分の動画にそのまま当てはめるものではありません。</p>
+<p>台本があるときも、実際の音声と照らしてください。収録で台詞を言い直したり、編集で一部を削ったりすると、台本と動画が一致しないことがあります。人物名や否定の言葉は、意味が変わりやすいため特に確認します。</p>
+<p>画面外の音が場面の理解に必要なら、練習例の「［ドアが閉まる音］」のように記すこともできます。何の音か判別できない場合は、分からないまま具体的な音源を決めつけず、作品の素材や制作者の意図を確かめます。</p>
+<h2>UTF-8の書式なしテキストとして保存する</h2>
+<p>入力が終わったら、書式なしのテキストとして保存します。ファイル名の例は「manga-subtitles-ja.srt」です。名前は自分が管理しやすいものにして構いませんが、末尾が<strong>.srt</strong>であることを確認します。文字コードはUTF-8を選びます。</p>
+<p>文書作成ソフトで文字を太字にしたり、色を付けたりした状態の文書ファイルは、ここでいう書式なしテキストとは別です。使うエディタの保存画面で、形式と文字コードを確認してください。保存画面の表示や設定方法はソフトによって異なります。</p>
+<p>保存後はファイルを一度閉じ、同じエディタで開き直します。日本語が読めるか、時刻のカンマや矢印が残っているか、番号の間に空行があるかを確認します。ファイル名に「.srt」が見えていても、実際には後ろに別の拡張子が付いていることがあるため、保存先で名前を確認することも大切です。</p>
+<p>作業途中の原稿と、読み込みに使う完成版は区別して残します。たとえば「manga-subtitles-ja-draft.srt」と「manga-subtitles-ja-final.srt」のように名前を付け、どの動画に対応するかをメモします。これは管理上の例で、特定の名前が必須という意味ではありません。</p>
+<h2>動画の版と字幕ファイルを対応させる</h2>
+<p>字幕の時刻は、対象の動画の先頭から数えます。冒頭に新しいタイトル画面を加えるなど、動画の長さや位置が変わった場合は、それ以降の字幕がずれる可能性があります。映像を編集し直したら、字幕の時刻もその動画に合わせて確認します。</p>
+<p>例えば、字幕を作った後に冒頭へ2秒の映像を追加したとします。追加前の「00:00:01,000」に台詞は現れなくなるため、対応する字幕の時刻を見直す必要があります。途中だけを切った場合は、すべての字幕が同じだけずれるとは限りません。変更した位置より後を中心に、実際の再生画面で確かめましょう。</p>
+<p>複数人で作業するなら、動画名、版、字幕ファイル名、作業日、担当を一緒に控えると混同を防げます。練習用の記入例は「動画：sample-v2.mp4／字幕：sample-v2-ja.srt／確認：冒頭と会話の切り替わり」です。実在するファイル名や作業実績ではありません。</p>
+<figure class="wp-block-image size-large"><img src="/img/67607c61c7072fab.jpg" alt="動画のタイムラインと字幕ファイルを照合する作業のイラスト" /></figure>
+<h2>YouTubeで読み込むときは対象動画と言語を確認</h2>
+<p>YouTubeの<a href="https://support.google.com/youtube/answer/2734796?hl=ja">字幕を追加する公式ヘルプ</a>は、字幕の追加方法としてファイルのアップロード、自動同期、手動入力などを案内しています。ファイルが用意できている場合は、対象動画と言語を選び、字幕の追加方法からファイルのアップロードを選びます。画面の表示や操作は変更されることがあるため、作業時に公式案内を確かめてください。</p>
+<p>読み込んだ後は、字幕の最初、途中、最後を再生し、言葉とタイミングを動画と照らします。正しく読み込めても、対象が別の版の動画なら時刻が合いません。特に、冒頭の追加やカットのあった位置、二人が続けて話す場面を確認します。</p>
+<p>自動生成された字幕を参考にする場合も、そのまま正しいとは限りません。<a href="https://support.google.com/youtube/answer/6373554?hl=ja">自動字幕起こしの公式ヘルプ</a>は、発音や方言、雑音などが原因で誤認識が起きることがあるため、内容を確認して編集するよう案内しています。自動字幕と手元のファイルは別のものとして、どちらを編集したか分かるようにしておきましょう。</p>
+<h2>読み込めない・文字化けする・時刻がずれるとき</h2>
+<h3>ファイルを選べないとき</h3>
+<p>まず、保存したファイルの実際の拡張子が.srtか確認します。名前に.srtと入力したつもりでも、保存形式によっては別の拡張子が付くことがあります。次にファイルをテキストエディタで開き、番号と時刻、本文が入っているかを見ます。公式ヘルプで対象の形式を確認し、別の種類の文書を単に改名していないかも確かめましょう。</p>
+<h3>日本語が文字化けするとき</h3>
+<p>保存時の文字コードを確認し、書式なしのUTF-8で保存したファイルを開き直します。元の文字がすでに壊れている場合、保存し直すだけでは元に戻らないことがあります。読める状態の原稿から作り直し、保存直後に日本語が読めるか確かめます。</p>
+<h3>字幕全体、または途中からずれるとき</h3>
+<p>動画と字幕の版が一致しているかを最初に確認します。全体がずれる場合は冒頭付近を、途中からずれる場合はその直前のカットや追加を調べます。原因を一つに決めつけず、音声の位置とSRTの時刻を見比べて直し、前後を続けて再生してください。</p>
+<h2>受け渡し前の確認表</h2>
+<p>次は記事用に作成した確認項目です。作品に合わせて必要な項目を追加してください。</p>
+<ul><li>対象動画のファイル名と版が分かる</li><li>字幕の番号が順番に並び、各ブロックに開始・終了時刻がある</li><li>開始が終了より前で、ブロック間に空行がある</li><li>台詞、名前、数字を音声と照合した</li><li>ファイルが.srtで、書式なしのUTF-8として保存されている</li><li>開き直して日本語が読める</li><li>対象の動画に読み込んだ後、冒頭・途中・最後を再生して確認した</li></ul>
+<p>作業で使う画像や音声もまとめて管理したい場合は、<a href="/manga-video-assets-csv-20261013/">漫画動画の素材一覧CSV</a>も参考になります。字幕を修正した後の動画全体の確認には、<a href="/video-qc-recheck-20261020/">漫画動画を直した後の再チェック手順</a>が役立ちます。</p>
+<h2>SRTファイルについてよくある質問</h2>
+<h3>字幕ファイルがないとYouTubeに字幕を付けられない？</h3>
+<p>いいえ。YouTube公式ヘルプは、ファイルのアップロード以外に、自動同期や手動入力も案内しています。手元に時刻付きの原稿がある場合は、ファイルを使う方法も選べます。</p>
+<h3>SRTで文字の色や太さを指定できる？</h3>
+<p>YouTubeの公式ヘルプでは、基本的なSRTのスタイル情報は認識されないと案内されています。色や太さの指定を目的にせず、字幕の本文と表示時刻を用意してください。</p>
+<h3>動画を編集し直したら字幕も直す？</h3>
+<p>動画内の台詞の位置が変わった場合は、字幕の時刻を確認し、必要な箇所を修正します。動画の版と字幕の版を対応させ、変更前後を再生してください。</p>
+<h2>まず三つの字幕で保存と読み込みを試そう</h2>
+<p>初めてなら、練習例のように短い字幕を三つ作り、UTF-8で保存して開き直します。構造を確認できたら、自分の動画の台詞と実際の時刻に置き換え、対象の動画に合わせて全体を点検しましょう。</p></article><p><a href="/">← よふかし漫画動画館 のトップへ</a></p></main><footer class="site">© 2026 よふかし漫画動画館</footer></body></html>

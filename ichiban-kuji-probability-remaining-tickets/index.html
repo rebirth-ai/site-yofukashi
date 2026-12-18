@@ -1,0 +1,68 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一番くじの確率計算｜残り枚数と当たり本数から求める計算式 | よふかし漫画動画館</title><meta name="description" content="一番くじで目当ての賞を引く確率を、残り枚数から計算する方法。1回と複数回の式、残り20枚・目当て2本の仮の計算例、回数別の表、ラストワン賞やダブルチャンスとの違いを解説します。"><link rel="canonical" href="https://yofukashi-comics.com/ichiban-kuji-probability-remaining-tickets/">
+<meta property="og:type" content="article"><meta property="og:title" content="一番くじの確率計算｜残り枚数と当たり本数から求める計算式 | よふかし漫画動画館"><meta property="og:url" content="https://yofukashi-comics.com/ichiban-kuji-probability-remaining-tickets/"><meta property="og:site_name" content="よふかし漫画動画館">
+<style>:root{--fg:#222;--bg:#faf8ff;--link:#5b3cc4;--hd:#2b1f5c;--hdfg:#fff;--nt:#efeafc;--ac:#5b3cc4;--h2bg:#f1edff;--bd:#ddd6f3;--card:#fff}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}header.site{background:var(--hd);color:var(--hdfg);padding:14px 16px}header.site a{color:var(--hdfg);text-decoration:none;font-weight:700;font-size:1.2rem}
+header.site p{margin:2px 0 0;font-size:.8rem;opacity:.8}.notice{background:var(--nt);color:var(--fg);font-size:.8rem;padding:8px 16px;text-align:center}
+main{max-width:820px;margin:0 auto;padding:20px 16px 40px}article img{max-width:100%;height:auto}article iframe{max-width:100%}
+h1{font-size:1.6rem;line-height:1.4;margin:.2em 0 .3em}.date{font-size:.85rem;opacity:.7;margin-bottom:1.2em}
+article h2{border-left:5px solid var(--ac);padding:.3em .6em;background:var(--h2bg);font-size:1.3rem;margin-top:2em}
+article table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}article td,article th{border:1px solid var(--bd);padding:6px}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}.cards li{border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--card)}
+.cards a{display:flex;gap:12px;text-decoration:none;color:inherit;padding:10px}.cards img{width:120px;height:80px;object-fit:cover;flex:none;border-radius:4px}
+.cards .t{font-weight:700;line-height:1.5}.cards .d{font-size:.8rem;opacity:.7}.pager{display:flex;justify-content:space-between;margin-top:24px}
+footer.site{border-top:1px solid var(--bd);padding:20px 16px;text-align:center;font-size:.8rem;opacity:.8}</style></head><body>
+<header class="site"><a href="/">よふかし漫画動画館</a><p>漫画とアニメの情報・読みもの</p></header><div class="notice">現在サイトを復旧中のため、一部の画像やページを表示できない場合があります。</div>
+<main><article><h1>一番くじの確率計算｜残り枚数と当たり本数から求める計算式</h1><div class="date">2026-10-16</div><p style="font-size:14px">見出し画像は記事のテーマを表すオリジナル生成イメージです。特定作品の書影や本編の場面ではありません。</p>
+<nav aria-label="記事の目次"><details><summary>目次を開く</summary><ol><li><a href="#section-1">「当たり」を欲しい賞と定義して計算する</a></li><li><a href="#section-2">計算に必要なのは、同じ箱の正確な残数</a></li><li><a href="#section-3">1回引く確率を計算する</a></li><li><a href="#section-4">複数回で1本以上引く確率を求める</a></li><li><a href="#section-5">よくある三つの計算違い</a></li><li><a href="#section-6">入力できない条件と、計算しやすい境界</a></li><li><a href="#section-7">1本以上の確率と、当たる本数の平均は違う</a></li><li><a href="#section-8">ラストワン賞とダブルチャンスは別に扱う</a></li><li><a href="#section-9">確率を見た後に、使う金額を決める</a></li><li><a href="#section-10">まとめ｜正確な残数と抽選条件をそろえる</a></li></ol></details></nav>
+<p>一番くじで欲しい賞を引く確率は、残っているくじの総数と、その中に残る欲しい賞の数が分かれば計算できます。1回で引く確率は「欲しい賞の残り数÷くじの残り総数」です。残り20枚のうち欲しい賞が2本なら、1回の確率は2÷20＝10％になります。</p>
+<p>複数回引くときは、1回の確率を回数倍してはいけません。引いた券を戻さない同じくじ箱なら、外れ続ける確率を求め、それを100％から引きます。本記事ではこの計算を、実際の商品とは関係のない仮の枚数で説明します。</p>
+<h2 id="section-1">「当たり」を欲しい賞と定義して計算する</h2>
+<p><a href="https://1kuji.com/">一番くじ公式サイト</a>では、一番くじをいずれかの商品が手に入るハズレなしのキャラクターくじと紹介しています。本記事で使う当たり・外れは、景品があるかないかではありません。自分が目当てにしている賞を引けるかどうか、という計算上の呼び方です。</p>
+<p>欲しい賞がA賞だけならA賞の残り数を、A賞とB賞のどちらでもよいなら両方の残り数を合計します。同じ賞の中でも絵柄や種類がさらに分かれ、種類を選べない場合には、賞そのものを引く確率と、欲しい種類を入手する確率は一致しません。</p>
+<p>一方、種類を選べる商品でも、希望する種類が残っているかは別の確認事項です。今回は「目当てとする賞」の数までが分かっている条件に限定します。公開されていない種類別の内訳を、賞の本数から勝手に推定はしません。</p>
+<h2 id="section-2">計算に必要なのは、同じ箱の正確な残数</h2>
+<p>必要な数字は、くじの残り総数N、目当ての残り数K、引く回数nの三つです。NとKは同じ箱、同じ時点の数字でそろえます。発売時の総数と現在の目当ての残数を混ぜると、いま引く確率にはなりません。</p>
+<ul><li>Nは、今その箱に残っている券の総数。</li><li>Kは、そのN枚の中に残っている目当ての賞の数。</li><li>nは、その箱から連続して引く回数。</li></ul>
+<p>計算では、残りの券が等しく選ばれること、引いた券を箱へ戻さないこと、途中で他の人が引いたり箱が替わったりしないことを仮定します。これらの条件が確認できない場合は、数字を入力しても実際の確率だとは言い切れません。</p>
+<p>店頭の残数や在庫の案内は、確認した後に変わる可能性があります。オンラインでも、どの箱のどの時点の残数なのかを確かめます。<a href="https://on-line.1kuji.com/Page/guide.aspx">一番くじONLINEの公式ガイド</a>には、くじ箱を選び、残り等賞や回数を確認する流れがありますが、すべての商品が同じ方式とは限りません。商品別の案内を優先してください。</p>
+<h2 id="section-3">1回引く確率を計算する</h2>
+<p>残り20枚、目当て2本なら、1回で目当てを引く確率は2÷20＝0.1、百分率では10％です。式の結果が0.1だったときは、100を掛けて％に直します。0.1％とは違います。</p>
+<p>残り10枚で目当てが2本なら20％、残り10枚で目当てが1本なら10％です。残り枚数が少ないだけでは、確率が高いとは判断できません。目当ての賞も一緒に減っているかどうかが必要です。</p>
+<p>さらに、10％という数字は、10回引けば必ず1回当たるという意味ではありません。1回の抽選前に見た割合です。実際に引いた後は、結果に応じて残り枚数と目当ての数が変わるため、次の計算の条件も変わります。</p>
+<figure><figcaption>本文の比較軸を整理した独自図解。図を拡大する</figcaption></figure>
+<h2 id="section-4">複数回で1本以上引く確率を求める</h2>
+<p>同じ箱から券を戻さず3回引く例を考えます。残り20枚のうち目当てが2本なら、目当て以外の券は18枚です。1回目も2回目も3回目も外れる確率は、「18÷20×17÷19×16÷18」になります。</p>
+<p>外れた券を戻さないため、2回目は残り総数が19枚、目当て以外は17枚になります。3回目も同じように数を1枚ずつ減らします。この積は約71.58％です。3回のうち1本以上目当てを引く確率は、100％から71.58％を引いた約28.42％になります。</p>
+<p>一般式では「1−C(N−K,n)÷C(N,n)」です。C(a,b)はa個からb個を選ぶ組合せの数を表します。電卓で組合せを扱いにくければ、先ほどのように外れる割合を回数分掛けても同じ値を求められます。</p>
+<p>表計算ソフトでCOMBIN関数を使うなら、条件を確認したうえで「=1-COMBIN(N-K,n)/COMBIN(N,n)」と表せます。N・K・nは説明用の記号なので、実際にはセルの参照か数値へ置き換えます。結果のセルをパーセント表示にしてください。</p>
+<div tabindex="0" role="region" aria-label="比較表。横にスクロールできます" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:1.8"><caption style="padding:12px;text-align:left">仮の例。残り20枚、目当て2本。同じ箱から連続し、券を戻さない場合。</caption><thead><tr><th style="padding:12px;border:1px solid #62677b;text-align:left;background:#263954;color:#f3da9a">引く回数</th><th style="padding:12px;border:1px solid #62677b;text-align:left;background:#263954;color:#f3da9a">1本以上引く確率</th><th style="padding:12px;border:1px solid #62677b;text-align:left;background:#263954;color:#f3da9a">1本も引かない確率</th><th style="padding:12px;border:1px solid #62677b;text-align:left;background:#263954;color:#f3da9a">1回800円と仮定した支払額</th></tr></thead><tbody><tr><td style="padding:12px;border:1px solid #62677b;vertical-align:top">1回</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">10.00％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">90.00％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">800円</td></tr><tr><td style="padding:12px;border:1px solid #62677b;vertical-align:top">3回</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">28.42％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">71.58％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">2,400円</td></tr><tr><td style="padding:12px;border:1px solid #62677b;vertical-align:top">5回</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">44.74％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">55.26％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">4,000円</td></tr><tr><td style="padding:12px;border:1px solid #62677b;vertical-align:top">10回</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">76.32％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">23.68％</td><td style="padding:12px;border:1px solid #62677b;vertical-align:top">8,000円</td></tr></tbody></table></div>
+<p>回数を増やすと1本以上引く確率は高くなりますが、支払額も増えます。たとえばこの条件で5回引いても、1本も引かない確率は半分以上あります。表の価格は計算用の仮定で、実際の一番くじの価格ではありません。オンラインの送料なども含めていません。</p>
+<h2 id="section-5">よくある三つの計算違い</h2>
+<h3>10％を3回だから30％と足してしまう</h3>
+<p>1本以上当たる確率は、各回の割合を単純に足した値ではありません。この例では約28.42％です。当たりが重なる場合まで含めて足してしまうことや、抽選後に残り枚数が変わることを無視すると、正しい値になりません。</p>
+<h3>毎回10％として「1−0.9の3乗」を使う</h3>
+<p>この式は、各回の当たる確率が10％で変わらず、互いに独立している場合の計算です。残り20枚・目当て2本の同じ箱から券を戻さず引く条件とは違います。こちらでは27.10％となり、今回の約28.42％とは区別が必要です。</p>
+<h3>外れた後は必ず当たりが近づくと考える</h3>
+<p>同じ箱で外れが1枚減り、目当て2本がそのまま残っていれば、次の1回は2÷19で約10.53％です。ただし、外れたという経験そのものに当選を保証する力があるわけではありません。箱が変わる、他の人が引く、残数の情報が違うといった場合は、現在の条件から計算し直します。</p>
+<h2 id="section-6">入力できない条件と、計算しやすい境界</h2>
+<p>N・K・nはいずれも整数で、Nは1以上、Kは0以上N以下、nは0以上N以下にします。残り20枚なのに21回引く、といった条件は、このモデルでは扱いません。</p>
+<p>目当てが0本なら何回引いても目当ての確率は0％です。1回も引かなければ、目当てを得る確率は0％です。目当てが1本以上あり、残りを全部引くという条件なら、1本以上得る確率は100％になります。</p>
+<p>また、引く回数が目当て以外の券の数より多ければ、この仮定では少なくとも1本は目当てを引きます。この場合、外れ続ける組合せは0です。そのままのCOMBIN式ではエラーになるので、この条件を先に確認して100％と判断します。残り20枚・目当て2本なら、19回以上引く場合が該当します。</p>
+<p>ただし、数学上100％になる条件でも、実際にその回数を買えるかは別です。購入制限、販売終了、箱の切り替えなどがあれば前提が変わります。残り枚数の情報が正しいことも必要で、計算結果を理由に購入できると保証はできません。</p>
+<h2 id="section-7">1本以上の確率と、当たる本数の平均は違う</h2>
+<p>残り20枚・目当て2本から5回引く場合、1本以上得る確率は約44.74％でした。このとき、目当ての本数の期待値は「5×2÷20＝0.5本」です。0.5本という景品を受け取るわけではなく、同じ条件の抽選を繰り返したときの平均本数を表します。</p>
+<p>0.5本をそのまま50％と読み替えることもできません。目当てを2本得る場合も平均には含まれるため、「1本以上得るか」と「何本得るか」では答えている問いが違います。確率表を使うときは、表の見出しがどちらなのかを確かめてください。</p>
+<p>複数の賞を目当てにする場合も同じです。A賞1本とB賞1本のどちらでもよければ、目当ては合計2本として計算します。しかしA賞もB賞も両方ほしい場合は、1本以上の式だけでは答えになりません。この例で5回のうち両方を引く確率は、5÷20×4÷19で約5.26％です。欲しい結果の定義を変えたら、計算も変わります。</p>
+<h2 id="section-8">ラストワン賞とダブルチャンスは別に扱う</h2>
+<p>公式トップでは、店頭で最後のくじを引くとラストワン賞が手に入ると案内しています。これは、目当ての通常賞が何本残っているかという計算とは別の条件です。ONLINEの公式ガイドにはラストワン賞がない商品もあると書かれているため、対象商品と入手条件を確認します。</p>
+<p>ダブルチャンスは、<a href="https://1kuji.com/home/howto_doublechance">公式の挑戦方法</a>に従い、くじ券のキャンペーンナンバーなどを使って参加する別の抽選です。店頭の残り総数と残り景品だけから、その当選確率を計算することはできません。通常賞の抽選、最後の券の特典、キャンペーンを一つの確率に混ぜないようにします。</p>
+<h2 id="section-9">確率を見た後に、使う金額を決める</h2>
+<p>確率の計算は、当選するコツや利益を保証する方法ではありません。ここで求めたのは、目当てを1本以上得る可能性です。景品の金銭的価値や転売価格、利益の期待値は計算していません。</p>
+<p>先に使ってよい金額を決め、その範囲で何回引けるかを確認すると、確率だけを見て回数を増やすことを避けやすくなります。仮に予算2,400円で1回800円なら3回です。その3回で目当てを引けない可能性も含めて、納得できるかを考えます。</p>
+<p>残りが減ったと聞いたときも、すぐに有利だと判断せず、目当てが残っているか、同じ箱か、案内が現在のものかを確かめてください。分からない数字は、都合のよい値で埋めないことが大切です。</p>
+<h2 id="section-10">まとめ｜正確な残数と抽選条件をそろえる</h2>
+<p>1回で目当てを引く確率はK÷Nです。券を戻さず同じ箱から複数回引くなら、1本以上引く確率を「1−外れ続ける確率」で求めます。残り20枚・目当て2本の仮の例では、3回で約28.42％になります。</p>
+<p>計算前には、総数・目当ての数・引く回数を同じ時点と箱でそろえます。数字を確かめられなければ、結果も仮の見積もりです。公式の商品条件と予算を確認し、確率と当選保証を分けて判断してください。</p>
+
+<p style="font-size:14px">情報確認日：2026年10月15日。事実の確認先は本文の公式リンクです。紹介の比較軸・向く読者は本記事の整理です。</p><p><a href="/?page_id=223">漫画・アニメガイドの一覧へ</a></p></article><p><a href="/">← よふかし漫画動画館 のトップへ</a></p></main><footer class="site">© 2026 よふかし漫画動画館</footer></body></html>

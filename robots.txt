@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yofukashi-comics.com/sitemap.xml
